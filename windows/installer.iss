@@ -1,5 +1,5 @@
 #define MyAppName "HWddns"
-#define MyAppVersion "0.4.7"
+#define MyAppVersion "0.4.6"
 
 [Setup]
 AppId=HWddns.Panhui.Windows

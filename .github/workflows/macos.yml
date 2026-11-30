@@ -1,0 +1,41 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - macos/install.sh
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          architecture: arm64
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pyinstaller pyobjc-framework-Cocoa pyobjc-framework-ServiceManagement
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Bundle and verify macOS app
+        run: PYTHON=python bash macos/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HWddns-macOS-arm64
+          path: dist/HWddns-macOS-arm64.zip
+          if-no-files-found: error
+      - name: Publish macOS release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^VERSION=//p' macos/install.sh)"
+          gh release create "macos-v$version" dist/HWddns-macOS-arm64.zip \
+            --target "$GITHUB_SHA" --title "HWddns macOS $version" --latest=false \
+            --notes "Apple Silicon，适用于 macOS 13 及以上。安装、启动、升级、卸载命令见仓库 README。"

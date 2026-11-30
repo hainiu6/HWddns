@@ -2,6 +2,38 @@
 
 DNS 管理面板。支持 A、AAAA、CNAME 记录，单次或每日定时任务、循环端口探测任务，以及立即执行、暂停、开启、编辑、删除和执行日志。Linux 和 Windows 使用相同的面板功能，登录状态保持 30 天，并提供独立的 IP 可用性检测。
 
+## macOS 命令行安装
+
+支持 Apple 芯片，需 macOS 13 或更新版本。使用当前登录用户执行，无需 `sudo`。
+
+**安装并启动**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hainiu6/HWddns/main/macos/install.sh | bash -s -- install
+```
+
+**启动已安装的程序**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hainiu6/HWddns/main/macos/install.sh | bash -s -- start
+```
+
+**升级并重新启动**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hainiu6/HWddns/main/macos/install.sh | bash -s -- upgrade
+```
+
+**卸载**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hainiu6/HWddns/main/macos/install.sh | bash -s -- uninstall
+```
+
+程序安装到 `~/Applications/HWddns.app`，启动后点击屏幕顶部菜单栏图标，选择“打开管理面板”。面板默认地址为 `http://127.0.0.1:6006`，首次密码为 **Qwer1234**。菜单也可设置“登录时启动”或退出程序。若提示待系统批准，请在 macOS 的“登录项与扩展”中允许 HWddns。
+
+配置和数据库位于 `~/Library/Application Support/HWddns`，升级和卸载都会保留。可在 `config.env` 中修改密码、监听地址、端口和时区，修改后退出并重新启动应用。构建使用临时签名，未经过 Apple 公证。
+
 ## Windows 安装版
 
 下载并运行 [HWddns-Windows-Setup.exe](https://github.com/hainiu6/HWddns/releases/latest/download/HWddns-Windows-Setup.exe)。支持 64 位 Windows，无需 Docker、Python 或管理员权限。安装完成后从开始菜单启动 HWddns，程序默认在右下角系统托盘后台运行，不自动打开网页、不显示底部任务栏按钮。右键托盘图标选择“打开管理面板”，访问 `http://127.0.0.1:6006`，首次密码为 **Qwer1234**。
