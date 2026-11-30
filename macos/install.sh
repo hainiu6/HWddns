@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION=0.4.7
+VERSION=0.4.8
 REPOSITORY=https://github.com/hainiu6/HWddns
 APPLICATIONS="$HOME/Applications"
 APP="$APPLICATIONS/HWddns.app"
